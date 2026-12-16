@@ -21,3 +21,26 @@
 
 # avg_subordinates_per_boss
 # 2
+
+# CREATE TABLE employees (
+#     emp_id INTEGER PRIMARY KEY,
+#     salary INTEGER,
+#     manager_id INTEGER
+# );
+#
+# INSERT INTO employees (emp_id, salary, manager_id) VALUES
+# (1, 150000, NULL),
+# (2, 80000, 1),
+# (3, 90000, 1),
+# (4, 50000, 2),
+# (5, 55000, 2);
+#
+# WITH cte_employees AS (
+#   SELECT manager_id, COUNT(*) AS count
+#   FROM employees
+#   WHERE manager_id IS NOT NULL
+#   GROUP BY manager_id
+# )
+#
+# SELECT AVG(count) AS avg_subordinates_per_boss
+# FROM cte_employees;
